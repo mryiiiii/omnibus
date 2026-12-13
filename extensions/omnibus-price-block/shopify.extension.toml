@@ -1,0 +1,7 @@
+api_version = "2026-10"
+
+[[extensions]]
+type = "theme"
+name = "Omnibus reference price"
+handle = "omnibus-price-block"
+uid = "3e783ca7-3fba-d824-c6f7-4dfb8bda25601d947b83"

@@ -1,0 +1,10 @@
+node_modules
+build
+.react-router
+.vitest
+test-results
+.shopify
+*.sqlite
+*.sqlite-journal
+.env
+.DS_Store

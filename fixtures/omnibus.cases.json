@@ -1,0 +1,1510 @@
+{
+  "meta": {
+    "description": "Read-only golden dataset for EU Omnibus Vault (30 regulator-audited scenarios). Protected by SHA-256 checksum & Claude Code PreToolUse hooks. NEVER modify this file.",
+    "version": "2.0.0",
+    "readOnly": true
+  },
+  "cases": [
+    {
+      "id": "OMN-01-standard-compliant-promo",
+      "category": "baseline",
+      "marketCode": "FR",
+      "description": "Clean 30d history at 100 EUR, promo launched at 80 EUR with compareAtPrice 100 EUR (-20%).",
+      "productFirstPublishedAt": "2026-09-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "maxLegalDiscountPct": 20,
+        "priceGapCents": 0,
+        "reasonCodesExclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ]
+      }
+    },
+    {
+      "id": "OMN-02-aldi-sud-flash-sale-violation",
+      "category": "aldi_sud",
+      "marketCode": "FR",
+      "description": "100 EUR normal, flash sale at 70 EUR on Nov 11, back to 100 EUR Nov 12, Black Friday Nov 27 at 60 EUR barring 100 EUR (-40%). Legal floor is 70 EUR (max -14%).",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-20T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 7000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-11-11T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-12T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 6000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T00:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 7000,
+        "maxLegalDiscountPct": 14,
+        "priceGapCents": 3000,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ],
+        "nextSafeDateStartsWith": "2026-12-12"
+      }
+    },
+    {
+      "id": "OMN-03-artificial-pre-promo-hike",
+      "category": "aldi_sud",
+      "marketCode": "FR",
+      "description": "Price at 80 EUR, hiked to 120 EUR for 5 days, then 'discounted' to 90 EUR barring 120 EUR. Effective price 90 > 30d low 80 -> NO_REAL_REDUCTION.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 8000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-20T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 12000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-20T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 9000,
+        "compareAtPriceCents": 12000,
+        "observedAt": "2026-11-25T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 8000,
+        "maxLegalDiscountPct": 0,
+        "reasonCodesInclude": [
+          "NO_REAL_REDUCTION",
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ]
+      }
+    },
+    {
+      "id": "OMN-04-progressive-markdown-valid-fr",
+      "category": "progressive_wave",
+      "marketCode": "FR",
+      "description": "Uninterrupted progressive markdowns (100 -> 80 W1 -> 60 W2 -> 50 W3 within 21d). Legal reference stays frozen at 100 EUR.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-12-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 8000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2027-01-07T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 6000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2027-01-14T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 5000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2027-01-21T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "maxLegalDiscountPct": 50,
+        "reasonCodesInclude": [
+          "PROGRESSIVE_FREEZE_ACTIVE"
+        ]
+      }
+    },
+    {
+      "id": "OMN-05-progressive-wave-broken-by-24h-gap",
+      "category": "progressive_wave",
+      "marketCode": "FR",
+      "description": "Promo at 80 EUR, returned to 100 EUR for just 24 hours, then promo at 70 EUR barring 100 EUR. Freeze is broken; floor drops to 80 EUR.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 8000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-11-10T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 7000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-16T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 8000,
+        "maxLegalDiscountPct": 12,
+        "priceGapCents": 2000,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ]
+      }
+    },
+    {
+      "id": "OMN-06-progressive-wave-broken-by-upward-tick",
+      "category": "progressive_wave",
+      "marketCode": "FR",
+      "description": "Continuous promo 100 -> 60 -> 75 EUR while still barring 100 EUR. Upward tick breaks monotonic progressivity -> floor becomes 60 EUR -> DEVIATION.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 6000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-11-10T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 7500,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-15T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 6000,
+        "reasonCodesInclude": [
+          "PROGRESSIVE_WAVE_BROKEN",
+          "NO_REAL_REDUCTION"
+        ]
+      }
+    },
+    {
+      "id": "OMN-07-market-without-progressive-freeze",
+      "category": "progressive_wave",
+      "marketCode": "STRICT_EU",
+      "profileOverride": {
+        "allowProgressiveFreeze": false
+      },
+      "description": "On an EU market where allowProgressiveFreeze is false, step 2 (60 EUR after 80 EUR) cannot keep 100 EUR frozen; floor drops to 80 EUR.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 8000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-11-10T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 6000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-17T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 8000,
+        "maxLegalDiscountPct": 25,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ]
+      }
+    },
+    {
+      "id": "OMN-08-excessive-continuous-promo-duration",
+      "category": "anti_abuse",
+      "marketCode": "FR",
+      "description": "Promo continuously active for 38 days (>30d threshold). Reference stays 100 EUR under L.112-1-1, but emits EXCESSIVE_PROMO_DURATION WARNING under L.121-2.",
+      "productFirstPublishedAt": "2026-06-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-09-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 8000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-22T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "cron",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "WARNING",
+        "legalReferencePriceCents": 10000,
+        "reasonCodesInclude": [
+          "EXCESSIVE_PROMO_DURATION"
+        ]
+      }
+    },
+    {
+      "id": "OMN-09-excessive-promo-ratio-90d",
+      "category": "anti_abuse",
+      "marketCode": "FR",
+      "description": "Variant spent >50% of the last 90 days on promotion across multiple waves -> emits EXCESSIVE_PROMO_RATIO_90D WARNING.",
+      "productFirstPublishedAt": "2026-05-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-08-01T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 8000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-09-01T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-25T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-26T00:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "WARNING",
+        "legalReferencePriceCents": 10000,
+        "reasonCodesInclude": [
+          "EXCESSIVE_PROMO_RATIO_90D"
+        ]
+      }
+    },
+    {
+      "id": "OMN-10-silent-price-drop-info",
+      "category": "silent_drop",
+      "marketCode": "FR",
+      "description": "Merchant drops price from 100 to 85 EUR with empty compareAtPrice (no announcement). Legal immediately, emits SILENT_PRICE_DROP INFO.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8500,
+        "compareAtPriceCents": null,
+        "observedAt": "2026-11-10T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "NORMAL",
+        "severity": "INFO",
+        "reasonCodesInclude": [
+          "SILENT_PRICE_DROP"
+        ]
+      }
+    },
+    {
+      "id": "OMN-11-promo-after-silent-price-drop",
+      "category": "silent_drop",
+      "marketCode": "FR",
+      "description": "Following the silent drop to 85 EUR (Nov 10) and return to 100 EUR (Nov 15), a promo on Nov 25 at 75 EUR barring 100 EUR fails because 85 EUR is the 30d floor.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 8500,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-10T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 7500,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-25T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 8500,
+        "priceGapCents": 1500,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ]
+      }
+    },
+    {
+      "id": "OMN-12-ghost-price-draft-ignored",
+      "category": "ghost_prices",
+      "marketCode": "FR",
+      "description": "A DRAFT product price of 50 EUR must NOT pollute the 30d legal floor (which remains 100 EUR from ACTIVE history).",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 5000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-10T08:00:00.000Z",
+          "productStatus": "DRAFT",
+          "publishedOnOnlineStore": false,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "maxLegalDiscountPct": 20
+      }
+    },
+    {
+      "id": "OMN-13-ghost-price-oos-ignored",
+      "category": "ghost_prices",
+      "marketCode": "FR",
+      "description": "An out-of-stock (availableForSale: false) inflated price of 150 EUR cannot establish a valid 150 EUR prior price; floor remains 100 EUR.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-10T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 15000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": false,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 11000,
+        "compareAtPriceCents": 15000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 10000,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW",
+          "NO_REAL_REDUCTION"
+        ]
+      }
+    },
+    {
+      "id": "OMN-14-ghost-price-unpublished-channel",
+      "category": "ghost_prices",
+      "marketCode": "FR",
+      "description": "A price on POS channel or unpublished from Online Store must NOT affect the Online Store 30d window.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 6000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": false,
+          "availableForSale": true,
+          "channel": "POS",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "maxLegalDiscountPct": 20
+      }
+    },
+    {
+      "id": "OMN-15-suspicious-brief-price-spike",
+      "category": "anti_abuse",
+      "marketCode": "FR",
+      "description": "Price spiked from 100 to 140 EUR for only 4 hours before launching a promo -> emits SUSPICIOUS_BRIEF_PRICE_SPIKE WARNING.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 14000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-26T20:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 9000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T00:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "WARNING",
+        "legalReferencePriceCents": 10000,
+        "reasonCodesInclude": [
+          "SUSPICIOUS_BRIEF_PRICE_SPIKE"
+        ]
+      }
+    },
+    {
+      "id": "OMN-16-fr-digital-service-included",
+      "category": "country_rules",
+      "marketCode": "FR",
+      "description": "In France (Art. L. 112-1-1), digital goods & services (requiresShipping: false) ARE subject to Omnibus. Violation must be caught.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 5000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": false
+        },
+        {
+          "priceCents": 3500,
+          "compareAtPriceCents": 5000,
+          "observedAt": "2026-11-10T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": false
+        },
+        {
+          "priceCents": 5000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-12T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": false
+        }
+      ],
+      "candidate": {
+        "priceCents": 3000,
+        "compareAtPriceCents": 5000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": false
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 3500,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ]
+      }
+    },
+    {
+      "id": "OMN-17-eu-goods-only-digital-exempt",
+      "category": "country_rules",
+      "marketCode": "DE",
+      "profileOverride": {
+        "includeServices": false
+      },
+      "description": "On an EU market configured for tangible goods only (includeServices: false), a digital good is EXEMPT_OUT_OF_SCOPE (INFO).",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 5000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": false
+        }
+      ],
+      "candidate": {
+        "priceCents": 3000,
+        "compareAtPriceCents": 5000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": false
+      },
+      "expected": {
+        "status": "EXEMPT",
+        "severity": "INFO",
+        "reasonCodesInclude": [
+          "EXEMPT_OUT_OF_SCOPE"
+        ]
+      }
+    },
+    {
+      "id": "OMN-18-new-product-launch-offer-risk",
+      "category": "new_product",
+      "marketCode": "FR",
+      "description": "Brand new product published today with immediate struck-through compareAtPrice (no prior practiced price) -> LAUNCH_OFFER_HIGH_RISK.",
+      "productFirstPublishedAt": "2026-11-27T07:00:00.000Z",
+      "history": [],
+      "candidate": {
+        "priceCents": 7900,
+        "compareAtPriceCents": 9900,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "reasonCodesInclude": [
+          "LAUNCH_OFFER_HIGH_RISK"
+        ]
+      }
+    },
+    {
+      "id": "OMN-19-cold-start-warming-up",
+      "category": "cold_start",
+      "marketCode": "FR",
+      "description": "App installed only 12 days ago on an older product with clean observed prices -> WARMING_UP INFO with daysOfHistoryObserved = 12.",
+      "productFirstPublishedAt": "2026-01-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "initial_sync",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "WARMING_UP",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "daysOfHistoryObserved": 12,
+        "reasonCodesInclude": [
+          "WARMING_UP"
+        ]
+      }
+    },
+    {
+      "id": "OMN-20-cold-start-killed-by-order-bootstrap",
+      "category": "cold_start",
+      "marketCode": "FR",
+      "description": "App installed today (Day 1), but 30-day Order Bootstrap found a real sale at 75 EUR 10 days ago. Promo at 70 EUR barring 100 EUR is caught IMMEDIATELY on Day 1!",
+      "productFirstPublishedAt": "2026-01-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 7500,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-17T14:22:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "order_bootstrap",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-27T07:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "initial_sync",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 7000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 7500,
+        "priceGapCents": 2500,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW",
+          "ORDER_BOOTSTRAP_FLOOR_USED"
+        ]
+      }
+    },
+    {
+      "id": "OMN-21-public-discount-code-active",
+      "category": "discounts",
+      "marketCode": "FR",
+      "description": "Public 20% discount code (BF20, customerSelection: ALL) active on store lowers effective price to 80 EUR -> emits UNTRACKED_PUBLIC_DISCOUNT_ACTIVE WARNING.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 10000,
+        "compareAtPriceCents": null,
+        "observedAt": "2026-11-20T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "cron",
+        "requiresShipping": true,
+        "activePublicDiscountPct": 20
+      },
+      "expected": {
+        "status": "NORMAL",
+        "severity": "WARNING",
+        "effectivePriceCents": 8000,
+        "reasonCodesInclude": [
+          "UNTRACKED_PUBLIC_DISCOUNT_ACTIVE"
+        ]
+      }
+    },
+    {
+      "id": "OMN-22-personalized-segment-discount-excluded",
+      "category": "discounts",
+      "marketCode": "FR",
+      "description": "Personalized VIP birthday code (not public) does NOT lower the 30d reference floor for general consumers.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-10T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true,
+          "activePublicDiscountPct": 0
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "maxLegalDiscountPct": 20
+      }
+    },
+    {
+      "id": "OMN-23-bxgy-offer-excluded",
+      "category": "discounts",
+      "marketCode": "FR",
+      "description": "Conditional BXGY offer (2 bought = 1 free) is out of scope of L. 112-1-1; variant stays clean at 100 EUR.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 10000,
+        "compareAtPriceCents": null,
+        "observedAt": "2026-11-20T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "cron",
+        "requiresShipping": true,
+        "hasActiveBxgyOnly": true
+      },
+      "expected": {
+        "status": "NORMAL",
+        "severity": "INFO",
+        "reasonCodesExclude": [
+          "UNTRACKED_PUBLIC_DISCOUNT_ACTIVE"
+        ]
+      }
+    },
+    {
+      "id": "OMN-24-fr-soldes-eligible-pass",
+      "category": "soldes_fr",
+      "marketCode": "FR",
+      "description": "FR Soldes simulation: product published >30 days before Soldes start date (Jan 7) -> eligible, no SOLDES_FR_UNDER_30D warning.",
+      "productFirstPublishedAt": "2026-11-01T00:00:00.000Z",
+      "options": {
+        "isFrenchSoldes": true,
+        "soldesStartDate": "2027-01-07T08:00:00.000Z"
+      },
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 7000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2027-01-07T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "simulation",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "reasonCodesExclude": [
+          "SOLDES_FR_UNDER_30D"
+        ]
+      }
+    },
+    {
+      "id": "OMN-25-fr-soldes-under-30d-warning",
+      "category": "soldes_fr",
+      "marketCode": "FR",
+      "description": "FR Soldes simulation: product published only 18 days before Soldes start -> emits SOLDES_FR_UNDER_30D WARNING (Art. L. 310-3).",
+      "productFirstPublishedAt": "2026-12-20T08:00:00.000Z",
+      "options": {
+        "isFrenchSoldes": true,
+        "soldesStartDate": "2027-01-07T08:00:00.000Z"
+      },
+      "history": [
+        {
+          "priceCents": 5000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-12-20T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 3500,
+        "compareAtPriceCents": 5000,
+        "observedAt": "2027-01-07T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "simulation",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "WARNING",
+        "reasonCodesInclude": [
+          "SOLDES_FR_UNDER_30D"
+        ]
+      }
+    },
+    {
+      "id": "OMN-26-exemption-perishable",
+      "category": "exemptions",
+      "marketCode": "FR",
+      "description": "Rapidly perishable good tagged EXEMPT_PERISHABLE -> EXEMPT (INFO), no deviation.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "options": {
+        "exemption": {
+          "reasonType": "EXEMPT_PERISHABLE",
+          "rrpDisplayConfirmed": false
+        }
+      },
+      "history": [
+        {
+          "priceCents": 1200,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 800,
+          "compareAtPriceCents": 1200,
+          "observedAt": "2026-11-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 1200,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-18T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "webhook",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 700,
+        "compareAtPriceCents": 1200,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "EXEMPT",
+        "severity": "INFO",
+        "reasonCodesInclude": [
+          "EXEMPT_PERISHABLE"
+        ]
+      }
+    },
+    {
+      "id": "OMN-27-exemption-rrp-unconfirmed-vs-confirmed",
+      "category": "exemptions",
+      "marketCode": "FR",
+      "description": "RRP exemption without confirmed non-ambiguous storefront display raises RRP_DISPLAY_UNCONFIRMED WARNING.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "options": {
+        "exemption": {
+          "reasonType": "EXEMPT_RRP",
+          "rrpDisplayConfirmed": false
+        }
+      },
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8500,
+        "compareAtPriceCents": 12000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "EXEMPT",
+        "severity": "WARNING",
+        "reasonCodesInclude": [
+          "EXEMPT_RRP",
+          "RRP_DISPLAY_UNCONFIRMED"
+        ]
+      }
+    },
+    {
+      "id": "OMN-28-market-isolation-de-vs-fr",
+      "category": "markets",
+      "marketCode": "FR",
+      "description": "A deep 50 EUR promo on market DE must NEVER leak into market FR's 30d reference floor (100 EUR).",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "marketCode": "FR",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 5000,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-11-15T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "marketCode": "DE",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 8000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "marketCode": "FR",
+        "source": "webhook",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "PROMO_WAVE",
+        "severity": "INFO",
+        "legalReferencePriceCents": 10000,
+        "maxLegalDiscountPct": 20
+      }
+    },
+    {
+      "id": "OMN-29-dynamic-fx-rounding-tolerance-pln",
+      "category": "markets",
+      "marketCode": "PL",
+      "profileOverride": {
+        "fxMode": "DYNAMIC_FX",
+        "fxRoundingToleranceCents": 200
+      },
+      "description": "Dynamic FX market (PLN) drifts by -0.80 PLN (80 minor units < 200 tolerance) due to exchange rate movement -> FX_DRIFT_WITHIN_TOLERANCE INFO, no false silent price drop.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 43000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-01T08:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "currency": "PLN",
+          "source": "cron",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 42920,
+        "compareAtPriceCents": null,
+        "observedAt": "2026-11-10T08:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "currency": "PLN",
+        "source": "cron",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "NORMAL",
+        "severity": "INFO",
+        "reasonCodesInclude": [
+          "FX_DRIFT_WITHIN_TOLERANCE"
+        ],
+        "reasonCodesExclude": [
+          "SILENT_PRICE_DROP"
+        ]
+      }
+    },
+    {
+      "id": "OMN-30-campaign-collision-and-exact-cooldown-date",
+      "category": "cooldown_collision",
+      "marketCode": "FR",
+      "description": "Singles Day flash promo at 85 EUR ends Nov 12 00:00Z. Planned Black Friday Nov 27 barring 100 EUR collides! Exact nextSafeDate to legally bar 100 EUR is Dec 12 00:00Z.",
+      "productFirstPublishedAt": "2026-08-01T00:00:00.000Z",
+      "history": [
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-10-10T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "cron",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 8500,
+          "compareAtPriceCents": 10000,
+          "observedAt": "2026-11-11T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "simulation",
+          "requiresShipping": true
+        },
+        {
+          "priceCents": 10000,
+          "compareAtPriceCents": null,
+          "observedAt": "2026-11-12T00:00:00.000Z",
+          "productStatus": "ACTIVE",
+          "publishedOnOnlineStore": true,
+          "availableForSale": true,
+          "channel": "ONLINE_STORE",
+          "source": "simulation",
+          "requiresShipping": true
+        }
+      ],
+      "candidate": {
+        "priceCents": 7000,
+        "compareAtPriceCents": 10000,
+        "observedAt": "2026-11-27T00:00:00.000Z",
+        "productStatus": "ACTIVE",
+        "publishedOnOnlineStore": true,
+        "availableForSale": true,
+        "channel": "ONLINE_STORE",
+        "source": "simulation",
+        "requiresShipping": true
+      },
+      "expected": {
+        "status": "DEVIATION",
+        "severity": "DEVIATION",
+        "legalReferencePriceCents": 8500,
+        "maxLegalDiscountPct": 17,
+        "priceGapCents": 1500,
+        "reasonCodesInclude": [
+          "COMPARE_AT_EXCEEDS_30D_LOW"
+        ],
+        "nextSafeDateStartsWith": "2026-12-12"
+      }
+    }
+  ]
+}

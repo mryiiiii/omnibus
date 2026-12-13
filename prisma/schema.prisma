@@ -1,0 +1,211 @@
+// PostgreSQL-compatible schema (SQLite for local dev). Integer minor-unit cents only; no floating-point types.
+// Enums are stored as String for SQLite/PostgreSQL portability.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ShopSettings {
+  shop                 String    @id
+  shadowMode           Boolean   @default(true)
+  defaultMarketCode    String    @default("FR")
+  bootstrapCompletedAt DateTime?
+  retentionYears       Int       @default(3)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model MarketConfig {
+  id                           String   @id @default(cuid())
+  shop                         String
+  marketCode                   String
+  currency                     String   @default("EUR")
+  includeServices              Boolean  @default(true)
+  allowProgressiveFreeze       Boolean  @default(false)
+  maxContinuousWaveDays        Int      @default(35)
+  enableSoldesEligibilityCheck Boolean  @default(false)
+  fxMode                       String   @default("FIXED")
+  fxRoundingToleranceCents     Int      @default(0)
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+
+  @@unique([shop, marketCode])
+}
+
+/// Append-only. Hash chain per shop: rowHash = SHA256(prevHash | canonical).
+model PriceEvent {
+  id                      String   @id @default(cuid())
+  shop                    String
+  seq                     Int
+  variantId               String
+  marketCode              String
+  channel                 String
+  priceCents              Int
+  compareAtPriceCents     Int?
+  currency                String
+  productStatus           String
+  publishedOnOnlineStore  Boolean
+  availableForSale        Boolean
+  countsTowardLegalWindow Boolean
+  source                  String
+  observedAt              DateTime
+  prevHash                String
+  rowHash                 String
+  createdAt               DateTime @default(now())
+
+  @@unique([shop, seq])
+  @@index([shop, variantId, marketCode, channel, observedAt])
+  @@index([shop, observedAt])
+}
+
+model DailyAnchor {
+  id             String   @id @default(cuid())
+  shop           String
+  anchorDate     String // YYYY-MM-DD (UTC)
+  merkleRoot     String
+  eventCount     Int
+  /// Highest PriceEvent.seq covered by this anchor; later (e.g. backdated) rows are outside it.
+  maxSeq         Int?
+  tsaTokenBase64 String?
+  tsaUrl         String?
+  anchoredAt     DateTime @default(now())
+
+  @@unique([shop, anchorDate])
+}
+
+model VariantMarketState {
+  id                       String    @id @default(cuid())
+  shop                     String
+  variantId                String
+  marketCode               String
+  channel                  String
+  status                   String    @default("NORMAL")
+  severity                 String    @default("INFO")
+  reasonCodes              String    @default("[]") // JSON array
+  legalReferencePriceCents Int?
+  maxLegalDiscountPct      Int?
+  daysObserved             Int       @default(0)
+  stateHash                String
+  lastSyncedHash           String?
+  lastSyncedAt             DateTime?
+  updatedAt                DateTime  @updatedAt
+
+  @@unique([shop, variantId, marketCode, channel])
+}
+
+/// Product-level facts the engine needs but PriceEvent does not carry.
+model VariantMeta {
+  shop                    String
+  variantId               String
+  productId               String?
+  productFirstPublishedAt DateTime?
+  requiresShipping        Boolean   @default(true)
+  tags                    String    @default("[]") // JSON array
+  collectionIds           String    @default("[]") // JSON array
+  updatedAt               DateTime  @updatedAt
+
+  @@id([shop, variantId])
+}
+
+model ExemptionRule {
+  id                  String   @id @default(cuid())
+  shop                String
+  scopeType           String // PRODUCT | COLLECTION | TAG | VARIANT
+  scopeId             String
+  exemption           String // EXEMPT_PERISHABLE | EXEMPT_RRP | EXEMPT_OUT_OF_SCOPE
+  rrpDisplayConfirmed Boolean  @default(false)
+  note                String?
+  createdAt           DateTime @default(now())
+
+  @@unique([shop, scopeType, scopeId])
+}
+
+model AlertAcknowledgement {
+  id             String   @id @default(cuid())
+  shop           String
+  variantId      String
+  marketCode     String
+  reasonCode     String
+  acknowledgedBy String?
+  note           String?
+  acknowledgedAt DateTime @default(now())
+
+  @@unique([shop, variantId, marketCode, reasonCode])
+}
+
+model AlignmentBatch {
+  id                String               @id @default(cuid())
+  shop              String
+  status            String               @default("PENDING") // PENDING | APPLIED | ROLLED_BACK | EXPIRED | FAILED
+  createdAt         DateTime             @default(now())
+  appliedAt         DateTime?
+  rolledBackAt      DateTime?
+  rollbackExpiresAt DateTime // createdAt + 7 days
+  items             AlignmentBatchItem[]
+
+  @@index([shop, createdAt])
+}
+
+model AlignmentBatchItem {
+  id                          String         @id @default(cuid())
+  batchId                     String
+  batch                       AlignmentBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  variantId                   String
+  productId                   String
+  previousPriceCents          Int
+  previousCompareAtPriceCents Int?
+  newCompareAtPriceCents      Int?
+  status                      String         @default("PENDING")
+
+  @@index([batchId])
+}
+
+model SyncHealth {
+  shop                String    @id
+  lastWebhookAt       DateTime?
+  lastCronAt          DateTime?
+  lastMetafieldSyncAt DateTime?
+  lastError           String?
+  consecutiveFailures Int       @default(0)
+  updatedAt           DateTime  @updatedAt
+}
+
+model AuditExport {
+  id         String   @id @default(cuid())
+  shop       String
+  rangeStart DateTime
+  rangeEnd   DateTime
+  format     String // CSV | JSON
+  rowCount   Int
+  fileSha256 String
+  createdAt  DateTime @default(now())
+
+  @@index([shop, createdAt])
+}
+
+/// Shopify app sessions (managed by @shopify/shopify-app-session-storage-prisma). Offline tokens carry no user PII.
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean?
+  locale              String?
+  collaborator        Boolean?
+  emailVerified       Boolean?
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+
+  @@index([shop])
+}

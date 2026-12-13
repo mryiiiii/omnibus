@@ -1,0 +1,24 @@
+{%- comment -%}
+  Omnibus reference price (Art. L. 112-1-1). Pure Liquid, zero JavaScript.
+  Reads the $app:omnibus compliance_state variant metafield; read-only display.
+{%- endcomment -%}
+{%- assign state = product.selected_or_first_available_variant.metafields['$app:omnibus'].compliance_state.value -%}
+{%- assign market = localization.country.iso_code -%}
+{%- assign m = state.markets[market] | default: state.markets['EU_DEFAULT'] -%}
+{%- if m and m.lowestPrice30dFormatted -%}
+  <div class="omnibus-reference-price" style="font-size: {{ block.settings.font_size }}px;">
+    <span class="omnibus-reference-price__label">{{ block.settings.label }}</span>
+    <strong class="omnibus-reference-price__value">{{ m.lowestPrice30dFormatted }}</strong>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Omnibus reference price",
+  "target": "section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Prix le plus bas des 30 derniers jours :" },
+    { "type": "range", "id": "font_size", "label": "Font size", "min": 10, "max": 20, "step": 1, "default": 13 }
+  ]
+}
+{% endschema %}
